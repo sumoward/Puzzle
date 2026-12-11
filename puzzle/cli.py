@@ -35,7 +35,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.dictionary if args.dictionary is not None else files("puzzle").joinpath("dict.txt")
     )
     try:
-        with dictionary.open(encoding="utf-8") as source:
+        with dictionary.open(encoding="utf-8-sig") as source:
             grid = generate_grid(args.size, rng=random.Random(args.seed))
             matches = find_words(grid, read_dictionary(source))
     except (OSError, UnicodeError) as error:

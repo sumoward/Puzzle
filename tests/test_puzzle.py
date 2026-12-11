@@ -86,9 +86,10 @@ def test_cli_bundled_dictionary_from_another_directory(tmp_path):
     assert "AH" in result.stdout.splitlines()[4:]
 
 
-def test_cli_custom_dictionary(tmp_path):
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_cli_custom_dictionary(tmp_path, encoding):
     dictionary = tmp_path / "words.txt"
-    dictionary.write_text("ha\nqa a definition\n", encoding="utf-8")
+    dictionary.write_text("ha\nqa a definition\n", encoding=encoding)
     result = run_cli(tmp_path, "--size", "2", "--seed", "42", "--dictionary", str(dictionary))
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines() == ["Q A", "H F", "", "Words found: 2", "HA", "QA"]
